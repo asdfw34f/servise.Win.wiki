@@ -4,7 +4,7 @@
 Пример: myService.exe install
 Далее включать и выключать службу надо в диспетчере
 
-`
+{
 
 #define _CRT_SECURE_NO_WARNINGS
 #include <windows.h>
@@ -441,4 +441,4 @@ VOID SvcReportEvent(LPTSTR szFunction)
 	}
 }
 
-`
+}
