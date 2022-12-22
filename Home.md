@@ -4,8 +4,8 @@
 Пример: myService.exe install
 Далее включать и выключать службу надо в диспетчере
 
-
-`#define _CRT_SECURE_NO_WARNINGS
+`
+#define _CRT_SECURE_NO_WARNINGS
 #include <windows.h>
 #include <tchar.h>
 #include <strsafe.h>
@@ -38,6 +38,7 @@ VOID SvcReportEvent(LPTSTR);
 // Return value:
 // None, defaults to 0 (zero)
 //
+`
 int __cdecl _tmain(int argc, TCHAR* argv[])
 {
 	// If command-line parameter is "install", install the service.
@@ -64,7 +65,7 @@ int __cdecl _tmain(int argc, TCHAR* argv[])
 		SvcReportEvent(TEXT("StartServiceCtrlDispatcher"));
 	}
 }
-
+`
 //
 // Purpose:
 // Installs a service in the SCM database
@@ -75,6 +76,7 @@ int __cdecl _tmain(int argc, TCHAR* argv[])
 // Return value:
 // None
 //
+`
 VOID SvcInstall()
 {
 	SC_HANDLE schSCManager;
@@ -135,7 +137,7 @@ VOID SvcInstall()
 	CloseServiceHandle(schService);
 	CloseServiceHandle(schSCManager);
 }
-
+`
 //
 // Purpose:
 // Entry point for the service
@@ -185,7 +187,7 @@ VOID WINAPI SvcMain(DWORD dwArgc, LPTSTR* lpszArgv)
 
 	SvcInit(dwArgc, lpszArgv);
 }
-
+`
 //
 // Purpose:
 // The service code
@@ -199,6 +201,7 @@ VOID WINAPI SvcMain(DWORD dwArgc, LPTSTR* lpszArgv)
 // Return value:
 // None
 //
+`
 VOID SvcInit(DWORD dwArgc, LPTSTR* lpszArgv)
 {
 	// TO_DO: Declare and set any required variables.
@@ -237,7 +240,7 @@ VOID SvcInit(DWORD dwArgc, LPTSTR* lpszArgv)
 		return;
 	}
 }
-
+`
 //
 // Purpose:
 // Sets the current service status and reports it to the SCM.
@@ -251,6 +254,7 @@ VOID SvcInit(DWORD dwArgc, LPTSTR* lpszArgv)
 // Return value:
 // None
 //
+`
 VOID ReportSvcStatus(DWORD dwCurrentState,
 	DWORD dwWin32ExitCode,
 	DWORD dwWaitHint)
@@ -275,7 +279,7 @@ VOID ReportSvcStatus(DWORD dwCurrentState,
 	// Report the status of the service to the SCM.
 	SetServiceStatus(gSvcStatusHandle, &gSvcStatus);
 }
-
+`
 //
 // Purpose:
 // Called by SCM whenever a control code is sent to the service
@@ -287,6 +291,7 @@ VOID ReportSvcStatus(DWORD dwCurrentState,
 // Return value:
 // None
 //
+`
 VOID WINAPI SvcCtrlHandler(DWORD dwOpcode, DWORD evtype, PVOID evdata, PVOID Context)
 {
 	HANDLE event_log = RegisterEventSourceW(NULL, "SvcName");
@@ -363,7 +368,7 @@ VOID WINAPI SvcCtrlHandler(DWORD dwOpcode, DWORD evtype, PVOID evdata, PVOID Con
 		break;
 	}
 }
-
+`
 //
 // Purpose:
 // Logs messages to the event log
@@ -377,6 +382,7 @@ VOID WINAPI SvcCtrlHandler(DWORD dwOpcode, DWORD evtype, PVOID evdata, PVOID Con
 // Remarks:
 // The service must have an entry in the Application event log.
 //
+`
 VOID SvcReportEvent(LPTSTR szFunction)
 {
 	HANDLE hEventSource;
@@ -405,5 +411,4 @@ VOID SvcReportEvent(LPTSTR szFunction)
 		DeregisterEventSource(hEventSource);
 	}
 }
-
 `
