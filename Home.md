@@ -31,6 +31,7 @@ VOID SvcReportEvent(LPTSTR);
 
 `
 
+
 //
 // Purpose:
 // Entry point for the process
@@ -43,6 +44,7 @@ VOID SvcReportEvent(LPTSTR);
 //
 
 `
+
 
 
 int __cdecl _tmain(int argc, TCHAR* argv[])
