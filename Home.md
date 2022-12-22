@@ -43,6 +43,8 @@ VOID SvcReportEvent(LPTSTR);
 //
 
 `
+
+
 int __cdecl _tmain(int argc, TCHAR* argv[])
 {
 	// If command-line parameter is "install", install the service.
