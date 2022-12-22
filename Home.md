@@ -43,7 +43,7 @@ VOID SvcReportEvent(LPTSTR);
 // None, defaults to 0 (zero)
 //
 
-`
+``
 
 
 
@@ -74,7 +74,7 @@ int __cdecl _tmain(int argc, TCHAR* argv[])
 	}
 }
 
-`
+``
 
 //
 // Purpose:
